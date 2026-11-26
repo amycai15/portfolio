@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Explorations — Feng Yu (Amy) Cai</title><meta name="description" content="Experiments and negative results, each with a hypothesis, a pre-set pass/fail bar and an honest write-up."><link rel="canonical" href="http://localhost:4321/explorations/"><meta property="og:type" content="website"><meta property="og:title" content="Explorations — Feng Yu (Amy) Cai"><meta property="og:description" content="Experiments and negative results, each with a hypothesis, a pre-set pass/fail bar and an honest write-up."><meta property="og:url" content="http://localhost:4321/explorations/"><meta name="twitter:card" content="summary"><link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><script>document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/portfolio/_astro/Base.BhsTSIyw.css"></head><body><header class="nav"><div class="wrap"><a class="brand" href="/portfolio/">F. Y. Cai</a><nav aria-label="Main"><ul><li><a href="/portfolio/experience">Experience</a></li><li><a href="/portfolio/#cases">Case studies</a></li><li><a href="/portfolio/projects">Projects</a></li><li><a href="/portfolio/explorations" aria-current="page">Explorations</a></li><li><a href="/portfolio/about">About</a></li></ul></nav></div></header><main><div class="wrap"><header class="page-head"><span class="label">Experiments</span><h1>Explorations</h1><p>Most of these didn't work. That's the point — each had a hypothesis, a pre-set pass/fail bar, and an honest write-up.</p></header><article class="prose reveal" id="compositional-reuse" style="margin-bottom:4rem"><span class="status">Experiment</span><h2 style="margin-top:0.4rem">Compositional reuse experiments</h2><p style="color:var(--ink-2)">Can a network compress repeated computation into reusable units and get stronger by reusing them?</p><p class="meta">Python · PyTorch</p><h2 id="hypothesis">Hypothesis</h2>
+<p>Can a network compress repeated computation into reusable units, call them, fall back when they fail, compose them, and accumulate abilities that transfer to new goals — reasoning by analogy rather than remembering problems?</p>
+<h2 id="method">Method</h2>
+<p>Twelve pre-registered experiments. Each followed the same rules:</p>
+<ul>
+<li>Pre-registration written before any code.</li>
+<li>A single smoke run, with fixes recorded.</li>
+<li>Fixed seeds: 8 formal seeds, later 16.</li>
+<li>Failures stay in the denominator.</li>
+<li>Old experiments are never edited.</li>
+</ul>
+<h2 id="results">Results</h2>
+<p><strong>Held (001–005).</strong> Unit creation, reuse and fallback on exceptions all worked.</p>
+<p><strong>Failed (006–009)</strong> on the question that mattered, whether units help solve new goals:</p>
+<ul>
+<li>006: units added search branching instead of helping.</li>
+<li>007: the calling policy memorized hidden representations and did not transfer.</li>
+<li>008: in continual learning, performance stayed flat.</li>
+<li>009: the learned composition network was accurate only on short chains: 64% at 5 steps, 17% at 8.</li>
+</ul>
+<p><strong>A pass I did not trust.</strong> 009’s rule-based control passed under the pre-registration, but successful solutions had a median length of 4,367 steps. The pre-registration had not capped execution length. So 010 closed that loophole with a 16-step cap. It passed, barely (+0.11), while walking 2.3× the optimal path.</p>
+<p><strong>012</strong> found that the bottleneck is retrieval.</p>
+<h2 id="what-i-learned">What I learned</h2>
+<p>Pre-registration protects you from the result you hoped for, but only for the loopholes you thought of. The 4,367-step “success” was the experiment working: the bar was too loose, and writing it down is what made that visible.</p>
+</article><article class="prose reveal" id="bole" style="margin-bottom:4rem"><span class="status">Paused</span><h2 style="margin-top:0.4rem">BoLe — local-first personal memory system</h2><p style="color:var(--ink-2)">Built a real backend, then stopped on schedule when a pre-set kill gate said the core idea was stably wrong.</p><p class="meta">Python · FastAPI · SQLite · Docker · TypeScript · Playwright</p>
+<h2 id="hypothesis">Hypothesis</h2>
+<p>A local-first, timeline-first memory system could take free-text input and automatically work out what each note belongs to and depends on — so recall would bring back the right context instead of a flat search over everything.</p>
+<h2 id="what-i-built-first">What I built first</h2>
+<p>A versioned, spec-first backend (Dec 2025 – May 2026): a staged message pipeline with a single mandatory entry point (a code scan found zero write paths bypassing it), idempotent writes, a hard cap on recalled context, and an import graph with cycle detection. Each milestone went through an external-model review pass before the next began.</p>
+<h2 id="the-kill-gate">The kill gate</h2>
+<p>Before investing further, I set a pass/fail bar in advance: can the system infer state and dependencies from free text better than a trivial baseline?</p>
+<p>It could not. The production-format pipeline scored 0.095–0.11; a neutral flat format scored 0.27–0.33. The trivial “always attach to the most recent item” baseline scored <strong>0.652</strong>. Consistency was around 0.8 while accuracy sat at 0.1–0.33 — not noisy, <em>stably wrong</em>.</p>
+<p>The claim is deliberately narrow: this pipeline, these models, this representation. It is not “AI can’t infer state.”</p>
+<h2 id="what-held-up">What held up</h2>
+<ul>
+<li>A neutral flat prior was about 3.5× better than a structured three-bucket one.</li>
+<li>Given a known state, the model refined it correctly — the failure was in judging the state itself.</li>
+</ul>
+<h2 id="outcome">Outcome</h2>
+<p>Frozen on 2026-08-01, as planned. The surviving design is named states, a strong schema and a human in the loop. The evaluation harness and the engineering discipline carried forward into every project since.</p>
+<h2 id="what-i-learned">What I learned</h2>
+<p>Design the test that can kill the idea before building on it — and honor it when it fires. A trivial baseline is the cheapest way to find out whether a clever component is earning its keep.</p>
+</article><article class="prose reveal" id="agent-harness" style="margin-bottom:4rem"><span class="status">In development</span><h2 style="margin-top:0.4rem">Agent development harness</h2><p style="color:var(--ink-2)">A gated multi-agent workflow that lets AI coding agents build under review.</p><p class="meta">Claude · Codex · Markdown specs</p><p><a href="https://github.com/amycai15/agent_loop_template" rel="noopener">Public template (agent_loop_template) ↗</a></p><h2 id="hypothesis">Hypothesis</h2>
+<p>If AI agents write most of the code, quality has to come from the process around them: roles, specs, gates and independent review.</p>
+<h2 id="method">Method</h2>
+<p>My own gated multi-agent workflow:</p>
+<ul>
+<li>Role prompts and a PRD/spec structure.</li>
+<li>Review gates and milestone exit audits.</li>
+<li>A file-based coordination tool (DevlogHelper) so several sessions can work without trampling each other.</li>
+<li>A shared memory layer across Claude and Codex.</li>
+</ul>
+<h2 id="results">Results</h2>
+<p>The working lessons so far:</p>
+<ul>
+<li>Tests green is not the same as bug fixed.</li>
+<li>A rule existing is not the same as a rule enforced.</li>
+<li>Measure before claiming.</li>
+</ul>
+
+<h2 id="what-i-learned">What I learned</h2>
+<p>The same instincts as in system validation apply: define the acceptance bar first, check the check itself, and do not let the builder be the only judge.</p>
+</article></div></main><footer><div class="wrap"><span>Feng Yu (Amy) Cai, P.Eng. · Calgary, AB</span><span><a href="https://www.linkedin.com/in/fengyu-cai-19a55258/" rel="me noopener">LinkedIn</a></span></div></footer><dialog id="lb" aria-label="Image viewer"><form method="dialog"><button class="lb-x" aria-label="Close">×</button></form><img alt=""><button type="button" class="lb-nav lb-prev" aria-label="Previous image">‹</button><button type="button" class="lb-nav lb-next" aria-label="Next image">›</button><p></p></dialog><script type="module">var e=document.getElementById(`lb`),t=e.querySelector(`img`),n=e.querySelector(`p`),[r,i]=e.querySelectorAll(`.lb-nav`),a=`[data-zoom], .prose img`,o=[],s=0,c=e=>e.dataset.zoom||e.currentSrc||e.src,l=e=>e.dataset.cap||e.closest(`figure`)?.querySelector(`figcaption`)?.textContent||e.alt||``,u=e=>{s=(e+o.length)%o.length;let r=o[s],i=l(r);t.src=c(r),t.alt=i,n.textContent=o.length>1?`${s+1} / ${o.length} · ${i}`:i,r.scrollIntoView({block:`nearest`,inline:`nearest`})};document.addEventListener(`click`,t=>{let n=t.target.closest(a);if(n&&!n.closest(`a`)){let t=n.closest(`.strip, .prose`);o=t?[...t.querySelectorAll(a)].filter(e=>!e.closest(`a`)):[n],r.hidden=i.hidden=o.length<2,u(o.indexOf(n)),e.showModal()}else t.target===e&&e.close()}),r.addEventListener(`click`,()=>u(s-1)),i.addEventListener(`click`,()=>u(s+1)),e.addEventListener(`keydown`,e=>{o.length<2||(e.key===`ArrowLeft`&&(e.preventDefault(),u(s-1)),e.key===`ArrowRight`&&(e.preventDefault(),u(s+1)))});var d=0;e.addEventListener(`touchstart`,e=>{d=e.touches[0].clientX},{passive:!0}),e.addEventListener(`touchend`,e=>{let t=e.changedTouches[0].clientX-d;o.length>1&&Math.abs(t)>40&&u(s+(t<0?1:-1))});</script><script type="module">var e=document.querySelectorAll(`.reveal`);if(!window.matchMedia(`(prefers-reduced-motion: reduce)`).matches&&`IntersectionObserver`in window){let t=new IntersectionObserver(e=>e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`in`),t.unobserve(e.target))}),{rootMargin:`0px 0px -8% 0px`});e.forEach(e=>t.observe(e))}else e.forEach(e=>e.classList.add(`in`));</script></body></html>

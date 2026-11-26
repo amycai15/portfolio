@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Field validation that replaced a three-day lab setup — Feng Yu (Amy) Cai</title><meta name="description" content="A stalled customer project couldn't prove our product worked on their site. I designed a walk-a-route test that needs no setup, no trained testers and no manual referencing — results in minutes, matching the lab's reference equipment."><link rel="canonical" href="http://localhost:4321/cases/customer-validation-framework/"><meta property="og:type" content="website"><meta property="og:title" content="Field validation that replaced a three-day lab setup — Feng Yu (Amy) Cai"><meta property="og:description" content="A stalled customer project couldn't prove our product worked on their site. I designed a walk-a-route test that needs no setup, no trained testers and no manual referencing — results in minutes, matching the lab's reference equipment."><meta property="og:url" content="http://localhost:4321/cases/customer-validation-framework/"><meta name="twitter:card" content="summary"><link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><script>document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/portfolio/_astro/Base.BhsTSIyw.css"><link rel="stylesheet" href="/portfolio/_astro/_slug_.5PPTu9Zj.css"></head><body><header class="nav"><div class="wrap"><a class="brand" href="/portfolio/">F. Y. Cai</a><nav aria-label="Main"><ul><li><a href="/portfolio/experience">Experience</a></li><li><a href="/portfolio/#cases">Case studies</a></li><li><a href="/portfolio/projects">Projects</a></li><li><a href="/portfolio/explorations">Explorations</a></li><li><a href="/portfolio/about">About</a></li></ul></nav></div></header><main><div class="wrap detail"><p class="label"><a href="/portfolio/#cases">← Case studies</a></p><h1 style="margin-top:1rem;max-width:20ch">Field validation that replaced a three-day lab setup</h1><section class="glance" aria-label="At a glance"><p class="label">At a glance</p><p class="metric"><span class="m-b">~3 days</span><span class="m-ar" aria-hidden="true">→</span><span class="m-a">~15 min</span><span class="m-l">lab setup → field test, same accuracy</span></p><div class="g3"><div><h2>Problem</h2><p>A stalled customer project. Two on-site visits couldn&#39;t prove the product worked on their site.</p></div><div><h2>What I did</h2><p>A stalled customer project couldn&#39;t prove our product worked on their site. I designed a walk-a-route test that needs no setup, no trained testers and no manual referencing — results in minutes, matching the lab&#39;s reference equipment.</p></div><div><h2>Result</h2><p>A walk-a-known-route test anyone can run, auto-reported, matching lab reference equipment. Customer adopted it and renewed.</p></div></div></section><dl class="fact"><dt>Domain</dt><dd>Customer validation · IMU / pedestrian navigation</dd><dt>Role</dt><dd>QA / System Validation Engineer</dd><dt>Tags</dt><dd>Python, IMU, Test design, Customer validation, Automation</dd></dl><div class="prose"><p><em>Anonymized and simplified. No proprietary code, data, customer identity or internal documents are shown.</em></p>
+<blockquote>
+<p>I turned a trust problem into a measurable validation problem.</p>
+</blockquote>
+<h2 id="problem--background">Problem &amp; background</h2>
+<p>A customer project had stalled because we could not prove, on the customer’s own site, that our product worked. The site and its facilities didn’t allow our standard validation setup. We had already sent engineers on site twice, and the question was still open — follow-on work was on hold until it was answered.</p>
+<h2 id="requirements--constraints">Requirements &amp; constraints</h2>
+<p>Our standard lab-grade validation was expensive in every dimension:</p>
+<ul>
+<li><strong>Setup:</strong> seven or eight engineers spent about three days building test points.</li>
+<li><strong>Execution:</strong> testers needed dedicated training, any mistake meant re-running, and a run took two to three days of people’s time.</li>
+<li><strong>Analysis:</strong> results had to be manually referenced against ground truth; producing the final numbers took another five to six hours.</li>
+</ul>
+<p>None of that could be transplanted to the customer’s site. Whatever replaced it had to be objective, repeatable, runnable by people without special training, and convincing to a customer who had already watched two attempts fail.</p>
+<h2 id="my-role">My role</h2>
+<p>I proposed the test method, designed the procedure and route, and wrote the program that processes the data and produces the report.</p>
+<h2 id="solution-design">Solution design</h2>
+<p>Instead of building infrastructure to <em>measure</em> ground truth, I designed the ground truth into the test:</p>
+<ol>
+<li>I drew a specific route on the site map.</li>
+<li>Any staff member at the facility walks that route once, carrying the device.</li>
+<li>They upload the recorded sensor (IMU) data.</li>
+<li>My program compares the recorded data against the known route automatically and generates the accuracy report.</li>
+</ol>
+<p>Because the route itself is the reference, there is nothing to set up, no specialist tester, no operator judgment in the result, and no manual referencing step.</p>
+<h2 id="validation">Validation</h2>
+<p>Before relying on it, the method had to agree with the trusted baseline. The results from the walk-a-route test matched the results from our lab measurements made with expensive reference-grade sensing equipment. </p>
+<p>A proof of concept was built and verified in about three days.</p>
+<h2 id="outcome">Outcome</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lab-grade validation</th>
+<th>Walk-a-route test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>7–8 engineers, ~3 days</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Tester</td>
+<td>Specially trained; mistakes force a re-run</td>
+<td>Any staff member</td>
+</tr>
+<tr>
+<td>Run time</td>
+<td>2–3 days</td>
+<td>One walk around the route</td>
+</tr>
+<tr>
+<td>Referencing</td>
+<td>Manual</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>5–6 hours after the test</td>
+<td>Within about 10–15 minutes of upload</td>
+</tr>
+</tbody>
+</table>
+<p>The customer adopted the methodology, the stalled project moved forward, and the customer later renewed.</p>
+<h2 id="lessons">Lessons</h2>
+<p>The expensive part of validation is often the reference, not the measurement. When you can’t afford to measure the truth, design a test where the truth is already known — and then prove the cheap method agrees with the expensive one before anyone has to trust it.</p>
+</div></div></main><footer><div class="wrap"><span>Feng Yu (Amy) Cai, P.Eng. · Calgary, AB</span><span><a href="https://www.linkedin.com/in/fengyu-cai-19a55258/" rel="me noopener">LinkedIn</a></span></div></footer><dialog id="lb" aria-label="Image viewer"><form method="dialog"><button class="lb-x" aria-label="Close">×</button></form><img alt=""><button type="button" class="lb-nav lb-prev" aria-label="Previous image">‹</button><button type="button" class="lb-nav lb-next" aria-label="Next image">›</button><p></p></dialog><script type="module">var e=document.getElementById(`lb`),t=e.querySelector(`img`),n=e.querySelector(`p`),[r,i]=e.querySelectorAll(`.lb-nav`),a=`[data-zoom], .prose img`,o=[],s=0,c=e=>e.dataset.zoom||e.currentSrc||e.src,l=e=>e.dataset.cap||e.closest(`figure`)?.querySelector(`figcaption`)?.textContent||e.alt||``,u=e=>{s=(e+o.length)%o.length;let r=o[s],i=l(r);t.src=c(r),t.alt=i,n.textContent=o.length>1?`${s+1} / ${o.length} · ${i}`:i,r.scrollIntoView({block:`nearest`,inline:`nearest`})};document.addEventListener(`click`,t=>{let n=t.target.closest(a);if(n&&!n.closest(`a`)){let t=n.closest(`.strip, .prose`);o=t?[...t.querySelectorAll(a)].filter(e=>!e.closest(`a`)):[n],r.hidden=i.hidden=o.length<2,u(o.indexOf(n)),e.showModal()}else t.target===e&&e.close()}),r.addEventListener(`click`,()=>u(s-1)),i.addEventListener(`click`,()=>u(s+1)),e.addEventListener(`keydown`,e=>{o.length<2||(e.key===`ArrowLeft`&&(e.preventDefault(),u(s-1)),e.key===`ArrowRight`&&(e.preventDefault(),u(s+1)))});var d=0;e.addEventListener(`touchstart`,e=>{d=e.touches[0].clientX},{passive:!0}),e.addEventListener(`touchend`,e=>{let t=e.changedTouches[0].clientX-d;o.length>1&&Math.abs(t)>40&&u(s+(t<0?1:-1))});</script><script type="module">var e=document.querySelectorAll(`.reveal`);if(!window.matchMedia(`(prefers-reduced-motion: reduce)`).matches&&`IntersectionObserver`in window){let t=new IntersectionObserver(e=>e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`in`),t.unobserve(e.target))}),{rootMargin:`0px 0px -8% 0px`});e.forEach(e=>t.observe(e))}else e.forEach(e=>e.classList.add(`in`));</script></body></html>

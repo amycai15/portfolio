@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/journey.FMPXn1RE.js","_astro/dom.B7UKX8ad.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DygEbaNj.js";var t=()=>e(()=>import(`./journey.FMPXn1RE.js`).then(e=>e.start()),__vite__mapDeps([0,1])),n=()=>`requestIdleCallback`in window?requestIdleCallback(t,{timeout:1500}):setTimeout(t,200);document.readyState===`complete`?n():addEventListener(`load`,n,{once:!0});

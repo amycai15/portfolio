@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/heading-demo.D5Df4ZH_.js","_astro/dom.B7UKX8ad.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DygEbaNj.js";var t=document.querySelector(`[data-hd]`);if(t){let n=()=>e(()=>import(`./heading-demo.D5Df4ZH_.js`).then(e=>e.start(t)),__vite__mapDeps([0,1])),r=()=>`requestIdleCallback`in window?requestIdleCallback(n,{timeout:1500}):setTimeout(n,200);document.readyState===`complete`?r():addEventListener(`load`,r,{once:!0})}
